@@ -69,6 +69,18 @@ Entidades em `backend/src/main/java/com/amazonia/track/model` e enums em `.../en
 `quantidadeAtual > 0` e `dataValidade >= CURRENT_DATE`, ordenando por `dataValidade ASC`
 e, portanto, nunca seleciona lotes vencidos.
 
+## API e segurança
+
+Login: `POST /api/auth/login` com `{ "email": "admin@amazoniatrack.com.br", "senha": "Amz@2026" }`.
+Envie o JWT (24h) no header `Authorization: Bearer <token>` nas rotas administrativas.
+
+Públicas: `GET /api/catalogo`, `POST /api/pedidos/novo` e
+`GET /api/pedidos/rastrear/{codigoPedido}`. Protegidas: `/api/admin/**` (pedidos, lotes,
+catálogo, financeiro e clientes). Erros são JSON padronizados: 400 (regra/validação),
+401 (token ausente ou inválido), 403 (sem permissão) e 404 (não encontrado).
+
+A massa inicial (`DataSeeder`) é aplicada somente quando a tabela de usuários está vazia.
+
 ## Frontend
 
 Sem etapa de build: abra `frontend/index.html` no navegador, ou sirva a pasta com qualquer

@@ -143,6 +143,12 @@ public class PedidoB2BService {
         return toResponse(pedido);
     }
 
+    public List<PedidoB2BResponse> listarTodos() {
+        return pedidoRepository.findAllByOrderByDataCriacaoDescIdDesc().stream()
+                .map(this::toResponse)
+                .toList();
+    }
+
     private String gerarCodigoPedido() {
         long proximoNumero = pedidoRepository.count() + 1;
         String codigo;
