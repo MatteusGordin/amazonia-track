@@ -4,7 +4,7 @@
 **Apresentação:** 13 minutos + até 5 minutos de perguntas
 **Curso:** Análise e Desenvolvimento de Sistemas — FAAMA
 **Equipe:** Matteus Gordin, Willian, Jaiel e Ricardo
-**Orientador:** Prof. Humberto Caio Camilo Leão
+**Orientador:** Prof. Adriell Amaral Silva Rocha
 
 Use 16:9. Título em Plus Jakarta Sans, dados em Inter. Roxo `#3B0D36` no fundo da capa e nos títulos; verde `#14532D` nos subtítulos; fundo claro `#F8FAFC` no restante. Nada de degrade nem imagem de banco de imagens.
 
@@ -27,7 +27,7 @@ Use 16:9. Título em Plus Jakarta Sans, dados em Inter. Roxo `#3B0D36` no fundo 
 - Amazônia Track
 - Rastreabilidade de Lotes e Vendas B2B
 - Matteus Gordin · Willian · Jaiel · Ricardo
-- Orientador: Prof. Humberto Caio Camilo Leão
+- Orientador: Prof. Adriell Amaral Silva Rocha
 - 01/12 · 20h · FAAMA
 
 **Visual:** fundo roxo, selo "AT" e um ícone de frio em linha. Sem print.

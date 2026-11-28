@@ -2,7 +2,7 @@
 
 **II Business Challenge Summit — 01/12, às 20h**
 **Equipe:** Matteus Gordin, Willian, Jaiel e Ricardo
-**Orientador:** Prof. Humberto Caio Camilo Leão
+**Orientador:** Prof. Adriell Amaral Silva Rocha
 
 As falas estão na ordem em que vamos apresentar. Cada um fala da parte que fez. É para ler conversando com a banca, decorar só o começo de cada bloco e olhar para a tela no resto. O tempo total é 13 minutos; as perguntas vêm depois.
 
@@ -12,7 +12,7 @@ As falas estão na ordem em que vamos apresentar. Cada um fala da parte que fez.
 
 ### 00:00 a 00:40 — Slide 1
 
-Boa noite. A gente é o Matteus Gordin, o Willian, a Jaiel e o Ricardo, do curso de Análise e Desenvolvimento de Sistemas da FAAMA. Nosso orientador é o professor Humberto Caio Camilo Leão. Hoje a gente apresenta o Amazônia Track, um sistema feito para uma distribuidora de açaí e polpas. A ideia é bem prática: não deixar produto vencer, organizar o pedido no atacado e saber quanto cada coisa custou e rendeu. Vamos mostrar o problema, o que a gente construiu e o sistema funcionando.
+Boa noite. A gente é o Matteus Gordin, o Willian, a Jaiel e o Ricardo, do curso de Análise e Desenvolvimento de Sistemas da FAAMA. Nosso orientador é o professor Adriell Amaral Silva Rocha. Hoje a gente apresenta o Amazônia Track, um sistema feito para uma distribuidora de açaí e polpas. A ideia é bem prática: não deixar produto vencer, organizar o pedido no atacado e saber quanto cada coisa custou e rendeu. Vamos mostrar o problema, o que a gente construiu e o sistema funcionando.
 
 ### 00:40 a 01:40 — Slide 2
 

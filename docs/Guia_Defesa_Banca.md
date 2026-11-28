@@ -2,7 +2,7 @@
 
 **II Business Challenge Summit — 01/12, às 20h**
 **Equipe:** Matteus Gordin, Willian, Jaiel e Ricardo
-**Orientador:** Prof. Humberto Caio Camilo Leão
+**Orientador:** Prof. Adriell Amaral Silva Rocha
 
 Cada um defende o que fez. Se a pergunta for da sua parte, responda com calma e cite o nome da classe ou do endpoint. Se não for, passe para quem cuidou daquela parte. Não precisa decorar texto bonito: sabe o que o código faz e explica com as suas palavras.
 
