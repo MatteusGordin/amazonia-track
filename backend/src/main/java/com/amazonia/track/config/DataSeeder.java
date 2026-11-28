@@ -179,6 +179,7 @@ public class DataSeeder implements CommandLineRunner {
                 cliente.getNomeFantasia(),
                 cliente.getCnpj(),
                 cliente.getTelefone(),
+                cliente.getCidade(),
                 formaPagamento,
                 LocalDate.now().plusDays(3),
                 List.of(new ItemPedidoRequest(produto.getId(), quantidade)));

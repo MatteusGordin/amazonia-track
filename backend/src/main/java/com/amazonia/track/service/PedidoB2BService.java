@@ -46,6 +46,7 @@ public class PedidoB2BService {
         pedido.setNomeEstabelecimento(request.nomeEstabelecimento());
         pedido.setCnpjCliente(request.cnpjCliente());
         pedido.setTelefoneContato(request.telefoneContato());
+        pedido.setCidade(request.cidade());
         pedido.setFormaPagamento(request.formaPagamento());
         pedido.setStatus(StatusPedido.ORCAMENTO);
         pedido.setDataCriacao(LocalDateTime.now());
@@ -182,6 +183,7 @@ public class PedidoB2BService {
                 pedido.getNomeEstabelecimento(),
                 pedido.getCnpjCliente(),
                 pedido.getTelefoneContato(),
+                pedido.getCidade(),
                 pedido.getFormaPagamento(),
                 pedido.getStatus(),
                 pedido.getValorTotal(),

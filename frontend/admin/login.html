@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Amazônia Track — acesso ao ERP.">
+  <title>Amazônia Track — Acesso ERP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+  <link rel="stylesheet" href="login.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="app-header__inner">
+      <a class="brand" href="../index.html">
+        <span class="brand__mark" aria-hidden="true">AT</span>
+        <span class="brand__bloco">
+          <span class="brand__name">Amazônia <strong>Track</strong></span>
+          <span class="brand__subtitulo">Rastreabilidade de Lotes &amp; Distribuição B2B</span>
+        </span>
+      </a>
+      <nav class="app-nav" aria-label="Navegação principal">
+        <ul>
+          <li><a href="../index.html">Catálogo Atacado</a></li>
+          <li><a href="../pedido.html">Novo Pedido B2B</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="login-layout" id="conteudo">
+    <section class="card login-card" aria-labelledby="titulo-login">
+      <header class="card__header">
+        <h1 class="card__title" id="titulo-login">Acesso ERP</h1>
+      </header>
+      <div class="card__body">
+        <p class="section__hint">Autenticação restrita à equipe interna de operação e gestão.</p>
+        <form id="form-login" class="login-form">
+          <label class="field">
+            <span class="field__label">E-mail</span>
+            <input class="input" id="login-email" type="email" autocomplete="username" required>
+          </label>
+          <label class="field">
+            <span class="field__label">Senha</span>
+            <input class="input" id="login-senha" type="password" autocomplete="current-password" required>
+          </label>
+          <button class="btn btn--primary" type="submit">Entrar</button>
+        </form>
+        <div id="login-resultado" class="login-resultado" hidden></div>
+      </div>
+      <footer class="card__footer"><a class="link-discreto" href="../index.html">Voltar ao catálogo</a></footer>
+    </section>
+  </main>
+
+  <script type="module" src="login.js"></script>
+</body>
+</html>

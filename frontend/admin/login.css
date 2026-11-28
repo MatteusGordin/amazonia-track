@@ -1,0 +1,64 @@
+@import url('../assets/css/tokens.css');
+@import url('../assets/css/components.css');
+
+.brand__bloco {
+  display: grid;
+  gap: 1px;
+}
+
+.brand__name {
+  font-size: var(--text-lg);
+  line-height: 1.15;
+}
+
+.brand__subtitulo {
+  color: var(--color-text-muted);
+  font-family: var(--font-data);
+  font-size: 0.6875rem;
+  font-weight: var(--weight-medium);
+}
+
+.link-discreto {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  text-decoration: none;
+}
+
+.link-discreto:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+.login-layout {
+  display: grid;
+  place-items: center;
+  min-height: calc(100vh - var(--header-height));
+  padding: var(--space-10) var(--space-4);
+}
+
+.login-card {
+  width: min(100%, 420px);
+}
+
+.login-form {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-5);
+}
+
+.login-resultado {
+  margin-top: var(--space-5);
+  padding: var(--space-4);
+  border: var(--border-hairline);
+  border-left: 3px solid var(--color-valid-safe-fg);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  font-size: var(--text-sm);
+}
+
+.login-resultado--erro {
+  border-left-color: var(--color-valid-critical-fg);
+  background: var(--color-valid-critical-bg);
+  color: var(--color-valid-critical-fg);
+}

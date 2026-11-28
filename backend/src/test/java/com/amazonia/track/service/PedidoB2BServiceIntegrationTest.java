@@ -119,6 +119,7 @@ class PedidoB2BServiceIntegrationTest {
                 "Açaí do Norte",
                 "00000000000191",
                 "(91) 99999-0000",
+                "Belém",
                 formaPagamento,
                 LocalDate.now().plusDays(2),
                 List.of(new ItemPedidoRequest(produto.getId(), quantidade)));

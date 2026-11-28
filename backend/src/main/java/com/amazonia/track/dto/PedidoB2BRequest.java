@@ -13,6 +13,7 @@ public record PedidoB2BRequest(
         @NotBlank String nomeEstabelecimento,
         @NotBlank String cnpjCliente,
         String telefoneContato,
+        String cidade,
         @NotNull FormaPagamento formaPagamento,
         LocalDate dataEntregaPrevista,
         @NotEmpty List<@Valid ItemPedidoRequest> itens) {

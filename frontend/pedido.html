@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Amazônia Track — monte seu pedido B2B de açaí e polpas regionais com reserva PEPS de lotes.">
+  <title>Amazônia Track — Novo Pedido B2B</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+  <link rel="stylesheet" href="assets/css/pedido.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="app-header">
+    <div class="app-header__inner">
+      <a class="brand" href="index.html">
+        <span class="brand__mark" aria-hidden="true">AT</span>
+        <span class="brand__bloco">
+          <span class="brand__name">Amazônia <strong>Track</strong></span>
+          <span class="brand__subtitulo">Rastreabilidade de Lotes &amp; Distribuição B2B</span>
+        </span>
+      </a>
+      <nav class="app-nav" aria-label="Navegação principal">
+        <ul>
+          <li><a href="index.html#catalogo">Catálogo Atacado</a></li>
+          <li><a href="pedido.html" aria-current="page">Novo Pedido B2B</a></li>
+          <li><a class="link-discreto" href="admin/login.html">Acesso ERP</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page page--pedido" id="conteudo">
+    <div class="pedido-titulo">
+      <h1>Novo Pedido B2B</h1>
+      <p>Selecione os produtos, informe os dados do estabelecimento e confirme a reserva dos lotes PEPS.</p>
+    </div>
+
+    <div class="pedido-layout">
+      <div class="pedido-coluna-principal">
+        <section class="card passo" aria-labelledby="titulo-etapa-1">
+          <header class="card__header">
+            <div class="passo__cabecalho">
+              <span class="passo__numero">1</span>
+              <div>
+                <h2 class="card__title" id="titulo-etapa-1">Seleção de itens</h2>
+                <p class="section__hint">Quantidades limitadas ao saldo válido em estoque.</p>
+              </div>
+            </div>
+          </header>
+          <div class="card__body">
+            <div class="item-lista" id="lista-itens" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <section class="card passo" aria-labelledby="titulo-etapa-2">
+          <header class="card__header">
+            <div class="passo__cabecalho">
+              <span class="passo__numero">2</span>
+              <div>
+                <h2 class="card__title" id="titulo-etapa-2">Dados do comprador</h2>
+                <p class="section__hint">Pedido rápido sem cadastro prévio no ERP.</p>
+              </div>
+            </div>
+          </header>
+          <div class="card__body">
+            <form id="form-comprador" class="form-grid" novalidate>
+              <label class="field field--largo">
+                <span class="field__label">Nome fantasia / Estabelecimento</span>
+                <input class="input" id="comprador-nome" name="nomeEstabelecimento" autocomplete="organization" required>
+              </label>
+              <label class="field">
+                <span class="field__label">CNPJ</span>
+                <input class="input" id="comprador-cnpj" name="cnpjCliente" inputmode="numeric" placeholder="00000000000191" maxlength="14" required>
+              </label>
+              <label class="field">
+                <span class="field__label">Telefone / WhatsApp</span>
+                <input class="input" id="comprador-telefone" name="telefoneContato" autocomplete="tel" placeholder="(91) 99999-0000" required>
+              </label>
+              <label class="field">
+                <span class="field__label">Cidade</span>
+                <input class="input" id="comprador-cidade" name="cidade" placeholder="Belém" required>
+              </label>
+              <label class="field field--largo">
+                <span class="field__label">Condição comercial</span>
+                <select class="select" id="comprador-condicao" name="formaPagamento">
+                  <option value="PIX_AVISTA">PIX à vista — 5% de desconto comercial</option>
+                  <option value="FATURADO_15D">Faturado 15 dias</option>
+                  <option value="FATURADO_30D">Faturado 30 dias</option>
+                </select>
+              </label>
+            </form>
+          </div>
+        </section>
+      </div>
+
+      <aside class="pedido-resumo" aria-labelledby="titulo-resumo">
+        <div class="card resumo-card">
+          <header class="card__header">
+            <h2 class="card__title" id="titulo-resumo">Resumo financeiro</h2>
+          </header>
+          <div class="card__body">
+            <div id="resumo-itens" class="resumo-itens"></div>
+            <div class="resumo-linha"><span>Subtotal</span><span id="resumo-subtotal">—</span></div>
+            <div class="resumo-linha resumo-linha--desconto" id="linha-desconto"><span>Desconto PIX (5%)</span><span id="resumo-desconto">—</span></div>
+            <div class="resumo-total"><span>Total</span><strong id="resumo-total">—</strong></div>
+            <button type="button" class="btn btn--primary btn--lg resumo-botao" id="abrir-confirmacao" disabled>Revisar e confirmar</button>
+            <p class="section__hint">A reserva de lotes segue a regra PEPS e bloqueia qualquer lote vencido.</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <div class="app-footer__inner">Amazônia Track · Distribuição B2B com rastreabilidade sanitária de lotes.</div>
+  </footer>
+
+  <div class="modal" id="modal-confirmacao" role="dialog" aria-modal="true" aria-labelledby="titulo-confirmacao" aria-hidden="true">
+    <div class="modal__dialog modal__dialog--largo">
+      <header class="modal__header">
+        <h2 class="modal__title" id="titulo-confirmacao">Confirmação do pedido</h2>
+        <button type="button" class="modal__close" data-modal-close aria-label="Fechar modal">&times;</button>
+      </header>
+      <div class="modal__body">
+        <div id="confirmacao-resumo"></div>
+      </div>
+      <footer class="modal__footer">
+        <button type="button" class="btn btn--ghost" data-modal-close>Voltar</button>
+        <button type="button" class="btn btn--primary" id="confirmar-pedido">Confirmar pedido</button>
+      </footer>
+    </div>
+  </div>
+
+  <div class="modal" id="modal-sucesso" role="dialog" aria-modal="true" aria-labelledby="titulo-sucesso" aria-hidden="true">
+    <div class="modal__dialog modal__dialog--largo">
+      <header class="modal__header">
+        <h2 class="modal__title" id="titulo-sucesso">Pedido registrado</h2>
+        <button type="button" class="modal__close" data-modal-close aria-label="Fechar modal">&times;</button>
+      </header>
+      <div class="modal__body">
+        <div id="sucesso-conteudo"></div>
+      </div>
+      <footer class="modal__footer">
+        <a class="btn btn--outline" id="link-rastrear" href="index.html">Rastrear pedido</a>
+        <button type="button" class="btn btn--primary" id="baixar-pdf">Baixar Romaneio PDF</button>
+      </footer>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toast-stack" aria-live="polite" aria-atomic="false"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script type="module" src="assets/js/pedido.js"></script>
+</body>
+</html>

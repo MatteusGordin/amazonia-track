@@ -14,6 +14,7 @@ public record PedidoB2BResponse(
         String nomeEstabelecimento,
         String cnpjCliente,
         String telefoneContato,
+        String cidade,
         FormaPagamento formaPagamento,
         StatusPedido status,
         BigDecimal valorTotal,

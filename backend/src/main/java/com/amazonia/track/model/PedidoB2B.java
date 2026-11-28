@@ -50,6 +50,9 @@ public class PedidoB2B {
 
     private String telefoneContato;
 
+    @Column
+    private String cidade;
+
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
     private FormaPagamento formaPagamento;

@@ -3,206 +3,118 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Amazonia Track — base visual corporativa e agroindustrial.">
-  <title>Amazonia Track — Base visual</title>
-
+  <meta name="description" content="Amazônia Track — fornecimento atacado de açaí e polpas regionais com rastreabilidade sanitária PEPS.">
+  <title>Amazônia Track — Catálogo Atacado B2B</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
-  <link rel="stylesheet" href="assets/css/tokens.css">
-  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/vitrine.css">
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
   <header class="app-header">
     <div class="app-header__inner">
-      <div class="brand">
+      <a class="brand" href="index.html">
         <span class="brand__mark" aria-hidden="true">AT</span>
-        <span class="brand__name">Amazonia <strong>Track</strong></span>
-      </div>
+        <span class="brand__bloco">
+          <span class="brand__name">Amazônia <strong>Track</strong></span>
+          <span class="brand__subtitulo">Rastreabilidade de Lotes &amp; Distribuição B2B</span>
+        </span>
+      </a>
       <nav class="app-nav" aria-label="Navegação principal">
         <ul>
-          <li><a href="#conteudo" aria-current="page">Visão geral</a></li>
-          <li><a href="#estados">Estados</a></li>
-          <li><a href="#dados">Dados</a></li>
+          <li><a href="#catalogo" aria-current="page">Catálogo Atacado</a></li>
+          <li><a href="pedido.html">Novo Pedido B2B</a></li>
+          <li>
+            <button type="button" class="btn btn--outline btn--sm" data-abrir-rastreio>
+              <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path><path d="M11 7v4l3 2"></path>
+              </svg>
+              Rastrear Pedido
+            </button>
+          </li>
+          <li><a class="link-discreto" href="admin/login.html">Acesso ERP</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
-  <main class="page" id="conteudo">
-    <section class="page-intro" aria-labelledby="titulo-principal">
-      <h1 id="titulo-principal">Base visual do Amazonia Track</h1>
-      <p>
-        Fundação da interface: paleta açaí profundo e verde floresta, tipografia
-        corporativa, tabelas densas e semântica de validade PEPS. As regras de negócio
-        serão construídas sobre esta base.
-      </p>
-    </section>
-
-    <section class="section" aria-labelledby="titulo-botoes">
-      <h2 class="section__title" id="titulo-botoes">Botões</h2>
-      <p class="section__hint">Ações primárias, secundárias e de baixo ênfase.</p>
-      <div class="demo-row">
-        <button type="button" class="btn btn--primary">Ação principal</button>
-        <button type="button" class="btn btn--secondary">Ação secundária</button>
-        <button type="button" class="btn btn--outline">Contorno</button>
-        <button type="button" class="btn btn--ghost">Ghost</button>
-        <button type="button" class="btn btn--primary" disabled>Desabilitado</button>
-        <button type="button" class="btn btn--primary btn--sm">Pequeno</button>
-        <button type="button" class="btn btn--primary btn--lg">Grande</button>
+  <main id="conteudo">
+    <section class="hero" aria-labelledby="titulo-hero">
+      <div class="hero__inner">
+        <p class="hero__eyebrow">Fornecimento atacado · Pará</p>
+        <h1 id="titulo-hero">Açaí e polpas regionais para o seu negócio, com origem comprovada.</h1>
+        <p class="hero__texto">Abastecemos lanchonetes, sorveterias e restaurantes com lotes sanitariamente rastreáveis, separação PEPS e controle térmico rigoroso de -18°C da câmara fria até a entrega.</p>
+        <div class="hero__tags">
+          <span class="hero__tag">
+            <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h11v10H4z"></path><path d="M15 10h3l2 3v4h-5z"></path><circle cx="7" cy="18" r="2"></circle><circle cx="17" cy="18" r="2"></circle></svg>
+            Entrega B2B programada
+          </span>
+          <span class="hero__tag">
+            <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"></path><path d="M5 8l14 8"></path><path d="M19 8L5 16"></path></svg>
+            Rastreabilidade PEPS
+          </span>
+          <span class="hero__tag">
+            <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"></path><path d="M4 12h16"></path><path d="M7 7l10 10"></path><path d="M17 7L7 17"></path></svg>
+            Cadeia térmica -18°C
+          </span>
+        </div>
       </div>
     </section>
 
-    <section class="section" id="estados" aria-labelledby="titulo-estados">
-      <h2 class="section__title" id="titulo-estados">Estados de validade (PEPS)</h2>
-      <p class="section__hint">Seguro, alerta e crítico — mesma semântica em badges e notificações.</p>
-      <div class="demo-row">
-        <span class="badge badge--safe">Dentro da validade</span>
-        <span class="badge badge--alert">Próximo do vencimento</span>
-        <span class="badge badge--critical">Vencido</span>
-        <span class="badge badge--neutral">Sem status</span>
+    <section class="section secao-catalogo" id="catalogo" aria-labelledby="titulo-catalogo">
+      <div class="secao-cabecalho">
+        <div>
+          <h2 class="section__title" id="titulo-catalogo">Catálogo Atacado</h2>
+          <p class="section__hint">Preços de atacado e saldo válido calculado em tempo real pela regra PEPS.</p>
+        </div>
+        <label class="busca">
+          <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+          <span class="u-visually-hidden">Buscar produto por nome</span>
+          <input class="input" id="busca-produtos" type="search" placeholder="Buscar por nome..." autocomplete="off">
+        </label>
       </div>
-      <div class="demo-row">
-        <button type="button" class="btn btn--outline btn--sm"
-                data-toast="success" data-toast-title="Lote validado" data-toast-message="Validade conferida com sucesso.">
-          Toast sucesso
-        </button>
-        <button type="button" class="btn btn--outline btn--sm"
-                data-toast="warning" data-toast-title="Atenção ao lote" data-toast-message="Validade próxima do vencimento.">
-          Toast alerta
-        </button>
-        <button type="button" class="btn btn--outline btn--sm"
-                data-toast="danger" data-toast-title="Lote crítico" data-toast-message="Lote fora da validade.">
-          Toast crítico
-        </button>
-      </div>
-    </section>
 
-    <section class="section" aria-labelledby="titulo-cards">
-      <h2 class="section__title" id="titulo-cards">Cards</h2>
-      <div class="card-grid">
-        <article class="card">
-          <header class="card__header">
-            <h3 class="card__title">Lotes monitorados</h3>
-            <span class="badge badge--neutral">visão geral</span>
-          </header>
-          <div class="card__body">
-            <div class="metric">
-              <span class="metric__label">Total em estoque</span>
-              <span class="metric__value">1.248</span>
-            </div>
-          </div>
-          <footer class="card__footer u-muted">Atualizado hoje</footer>
-        </article>
-        <article class="card">
-          <header class="card__header">
-            <h3 class="card__title">Valor em validade</h3>
-            <span class="badge badge--safe">seguro</span>
-          </header>
-          <div class="card__body">
-            <div class="metric">
-              <span class="metric__label">Soma dos lotes válidos</span>
-              <span class="metric__value u-tabular">R$ 842.310,50</span>
-            </div>
-          </div>
-          <footer class="card__footer u-muted">Base PEPS</footer>
-        </article>
-        <article class="card">
-          <header class="card__header">
-            <h3 class="card__title">Atenção necessária</h3>
-            <span class="badge badge--alert">alerta</span>
-          </header>
-          <div class="card__body">
-            <div class="metric">
-              <span class="metric__label">Lotes próximos ao vencimento</span>
-              <span class="metric__value u-tabular">37</span>
-            </div>
-          </div>
-          <footer class="card__footer u-muted">Monitorar diariamente</footer>
-        </article>
+      <div class="filtros" role="group" aria-label="Filtrar por categoria">
+        <button type="button" class="btn btn--ghost btn--sm filtro is-ativo" data-categoria="TODOS">Todos</button>
+        <button type="button" class="btn btn--ghost btn--sm filtro" data-categoria="ACAI">Açaí</button>
+        <button type="button" class="btn btn--ghost btn--sm filtro" data-categoria="POLPA_REGIONAL">Polpas Regionais</button>
+        <button type="button" class="btn btn--ghost btn--sm filtro" data-categoria="MIX_SORVETE">Mix Sorvete</button>
       </div>
-    </section>
 
-    <section class="section" id="dados" aria-labelledby="titulo-tabela">
-      <h2 class="section__title" id="titulo-tabela">Tabela corporativa</h2>
-      <p class="section__hint">Dados financeiros e lotes alinhados com <code>tabular-nums</code>.</p>
-      <div class="table-wrap">
-        <table class="table">
-          <caption>Exemplo de grade — sem regras de negócio aplicadas</caption>
-          <thead>
-            <tr>
-              <th scope="col">Lote</th>
-              <th scope="col">Produto</th>
-              <th scope="col">Validade</th>
-              <th scope="col">Situação</th>
-              <th scope="col" class="num">Quantidade</th>
-              <th scope="col" class="num">Valor (R$)</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="num cell-strong">LT-2026-0184</td>
-              <td>Café arabica grão</td>
-              <td class="num cell-muted">12/03/2027</td>
-              <td><span class="badge badge--safe">Seguro</span></td>
-              <td class="num">1.200</td>
-              <td class="num">84.500,00</td>
-            </tr>
-            <tr>
-              <td class="num cell-strong">LT-2026-0191</td>
-              <td>Açaí polpa congelada</td>
-              <td class="num cell-muted">30/11/2026</td>
-              <td><span class="badge badge--alert">Alerta</span></td>
-              <td class="num">860</td>
-              <td class="num">27.390,40</td>
-            </tr>
-            <tr>
-              <td class="num cell-strong">LT-2025-0773</td>
-              <td>Castanha de caju</td>
-              <td class="num cell-muted">04/09/2026</td>
-              <td><span class="badge badge--critical">Crítico</span></td>
-              <td class="num">315</td>
-              <td class="num">12.870,00</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="titulo-modal">
-      <h2 class="section__title" id="titulo-modal">Modal</h2>
-      <p class="section__hint">Centralizado, com fecho por botão, backdrop ou tecla Escape.</p>
-      <div class="demo-row">
-        <button type="button" class="btn btn--primary" data-modal-open>Abrir modal</button>
+      <div class="catalogo-grid" id="catalogo-grid" aria-live="polite"></div>
+      <div class="estado-vazio" id="estado-vazio" hidden>
+        <p>Nenhum produto corresponde ao filtro selecionado.</p>
       </div>
     </section>
   </main>
 
   <footer class="app-footer">
-    <div class="app-footer__inner">Amazonia Track · base visual — regras de negócio na próxima etapa.</div>
+    <div class="app-footer__inner">Amazônia Track · Distribuição B2B com rastreabilidade sanitária de lotes.</div>
   </footer>
 
-  <div class="modal" id="modal-exemplo" role="dialog" aria-modal="true"
-       aria-labelledby="modal-titulo" aria-hidden="true">
-    <div class="modal__dialog">
+  <div class="modal" id="modal-rastreio" role="dialog" aria-modal="true" aria-labelledby="titulo-rastreio" aria-hidden="true">
+    <div class="modal__dialog modal__dialog--largo">
       <header class="modal__header">
-        <h2 class="modal__title" id="modal-titulo">Modal de exemplo</h2>
+        <h2 class="modal__title" id="titulo-rastreio">Rastrear Pedido &amp; Lote</h2>
         <button type="button" class="modal__close" data-modal-close aria-label="Fechar modal">&times;</button>
       </header>
       <div class="modal__body">
-        <p>Este é apenas um componente da base visual. Nenhuma regra de negócio está aplicada.</p>
+        <form class="rastreio-form" id="form-rastreio">
+          <label class="field">
+            <span class="field__label">Código do pedido</span>
+            <input class="input" id="codigo-rastreio" name="codigo" placeholder="PED-2026-001" pattern="PED-[0-9]{4}-[0-9]{3}" required>
+          </label>
+          <button class="btn btn--primary" type="submit">Consultar</button>
+        </form>
+        <div class="rastreio-resultado" id="rastreio-resultado" hidden></div>
       </div>
-      <footer class="modal__footer">
-        <button type="button" class="btn btn--ghost" data-modal-close>Cancelar</button>
-        <button type="button" class="btn btn--primary" data-modal-close>Confirmar</button>
-      </footer>
     </div>
   </div>
 
   <div class="toast-stack" id="toast-stack" aria-live="polite" aria-atomic="false"></div>
 
-  <script type="module" src="assets/js/main.js"></script>
+  <script type="module" src="assets/js/vitrine.js"></script>
 </body>
 </html>
