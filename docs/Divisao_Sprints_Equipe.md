@@ -2,128 +2,85 @@
 
 **Projeto:** Amazônia Track — Sistema de Rastreabilidade de Lotes e Vendas B2B para Distribuidora de Polpas e Açaí
 **Curso:** Análise e Desenvolvimento de Sistemas — FAAMA
-**Equipe:** [Integrante 1], [Integrante 2], [Integrante 3], [Integrante 4] e [Integrante 5]
+**Equipe:** Matteus Gordin, Willian, Jaiel e Ricardo
 **Orientador:** Prof. Humberto Caio Camilo Leão
 **Data:** Novembro de 2026
 **Versão:** 1.0
 
-## 1. Organização geral
+## 1. Como a equipe se dividiu
 
-O projeto adota **SCRUM Adaptado**, conforme orientação do edital. A Daily foi
-substituída por encontro **Weekly** de alinhamento, e cada sprint termina com validação
-do MVP junto ao cliente e Sprint Review. O cronograma prevê três sprints distribuídos
-na segunda quinzena de maio e primeira e segunda quinzenas de junho, seguidos de
-finalização e Project Review.
+Somos quatro alunos. Cada um ficou com uma parte do sistema e acompanhou essa parte do começo ao fim.
 
-| Integrante | Papel no projeto | Foco principal |
+| Integrante | Foco | O que ficou sob sua responsabilidade |
 | --- | --- | --- |
-| [Integrante 1] | Líder da equipe (conforme edital) | Arquitetura, serviços de pedido/financeiro e contrato da API |
-| [Integrante 2] | Frontend e identidade visual | Design system, vitrine, pedido B2B e shell do ERP |
-| [Integrante 3] | Backend, qualidade e documentação | Serviços de catálogo/lote, testes, DERS e auditoria final |
-| [Integrante 4] | Backend e dados | Modelo JPA, repositories, segurança, controllers e seeder |
-| [Integrante 5] | Frontend e integração | Módulos de API, rastreio, login ERP e telas administrativas |
+| Matteus Gordin | Backend, banco e integração | `pom.xml`, `application.properties`, PostgreSQL, entidades, repositories, segurança JWT e controllers |
+| Willian | Regras de negócio | Pedidos B2B, baixa PEPS, descontos, estorno e automações do financeiro |
+| Jaiel | Portal público | Vitrine, simulador de pedido, rastreio e romaneio em PDF |
+| Ricardo | ERP | Login, Kanban, lotes/validade e fluxo de caixa |
 
-A divisão foi feita por entrega verificável: cada integrante possui pelo menos uma
-entrega de backend ou frontend em cada sprint, e o conjunto das três sprints soma
-**8 entregas de backend e 8 de frontend**, mais a cargo de qualidade e documentação.
+Usamos SCRUM Adaptado. Em vez de Daily, nos reunimos uma vez por semana. Cada sprint terminou com uma entrega que podia ser testada.
 
-## 2. Visão consolidada das sprints
+## 2. Visão das três sprints
 
-| Sprint | Período | Objetivo | Entregas de backend | Entregas de frontend |
-| --- | --- | --- | --- | --- |
-| Sprint 1 | 2ª quinzena de maio | Fundação, modelo de dados e regras PEPS | Maven/Spring Boot, 7 entidades, 9 enums, repositories, `CatalogoService` e `LoteEstoqueService` | Design tokens, componentes, vitrine estática e consumo de `GET /api/catalogo` |
-| Sprint 2 | 1ª quinzena de junho | API, segurança e jornada pública B2B | `PedidoB2BService`, `FinanceiroService`, JWT, controllers, `DataSeeder` e testes | Pedido com PEPS, romaneio jsPDF, rastreio público e login do ERP |
-| Sprint 3 | 2ª quinzena de junho | ERP completo e auditoria final | Controllers administrativos, ajuste financeiro do seeder e validação E2E | Shell ERP, Kanban, lotes, catálogo administrativo e fluxo de caixa |
-
-## 3. Sprint 1 — Fundação, modelo de dados e regras PEPS
-
-**Objetivo:** deixar o monorepo compilável, o banco modelado e a regra PEPS implementada
-no backend, com a base visual corporativa pronta no frontend.
-
-| Integrante | Entrega de Backend | Entrega de Frontend | Resultado verificável |
-| --- | --- | --- | --- |
-| [Integrante 1] | `pom.xml` com Spring Boot 3.5.16, Java 21, PostgreSQL, Security, JWT e Lombok; `application.properties`; entidades `Usuario`, `ClienteB2B`, `Produto` e enums `Role`, `CategoriaProduto`, `UnidadeMedida` | — | `mvnw clean compile` com as primeiras entidades |
-| [Integrante 4] | Entidades `LoteEstoque`, `PedidoB2B`, `ItemPedido`, `LancamentoFinanceiro`, enums de status e os 7 repositories, incluindo `findLotesDisponiveisPorProduto` com `quantidadeAtual > 0`, `dataValidade >= CURRENT_DATE` e `ORDER BY dataValidade ASC` | — | 7 tabelas criadas por `ddl-auto=update` |
-| [Integrante 3] | `CatalogoService`, `LoteEstoqueService`, `RegraNegocioException`, `RecursoNaoEncontradoException` e `GlobalExceptionHandler` | Estrutura semântica de `pedido.html` | Cálculo de `estoqueDisponivel` e de `StatusValidade` com `diasParaVencer` |
-| [Integrante 2] | — | `tokens.css`, `components.css` e `index.html` com topbar institucional e faixa executiva em `#3B0D36` | Base visual sem gradientes, com tipografia Plus Jakarta Sans/Inter |
-| [Integrante 5] | — | `api.js`, `ui.js` e `vitrine.js` com filtros, busca e consumo de `GET /api/catalogo` | Vitrine exibindo badges `-18°C`, unidade, saldo e preço tabular |
-
-## 4. Sprint 2 — Segurança, API e jornada pública B2B
-
-**Objetivo:** entregar autenticação JWT, os endpoints REST e a jornada completa do
-cliente B2B, do pedido ao rastreio e ao romaneio em PDF.
-
-| Integrante | Entrega de Backend | Entrega de Frontend | Resultado verificável |
-| --- | --- | --- | --- |
-| [Integrante 1] | `PedidoB2BService` (código `PED-2026-NNN`, validação de saldo, baixa fracionada, 5% no PIX, estorno e receita) e `FinanceiroService` com `obterResumoConsolidado()` | — | Teste de integração com baixa 10 + 5 em dois lotes |
-| [Integrante 4] | `SecurityConfig`, `JwtService`, `JwtAuthenticationFilter`, `AuthController`, controllers administrativos, CORS e `DataSeeder` | — | Login retorna JWT; `/api/admin/**` sem token responde 401 em JSON |
-| [Integrante 3] | `PedidoB2BServiceIntegrationTest` e validação do fluxo por requisições HTTP reais | Revisão de acessibilidade e alinhamento das telas públicas | `mvnw test` com 3 testes verdes |
-| [Integrante 2] | — | `pedido.js`, modais de confirmação e sucesso e geração do Romaneio Oficial com jsPDF | PDF com dados do cliente, itens, lotes, condição e total |
-| [Integrante 5] | — | Modal de rastreio em `vitrine.js` e `admin/login.html`, `login.css`, `login.js` | Rastreio público mostra `codigosLotes`; login armazena o JWT |
-
-## 5. Sprint 3 — ERP completo e auditoria final
-
-**Objetivo:** concluir os quatro módulos internos, equilibrar os números iniciais e
-validar a solução de ponta a ponta para a apresentação.
-
-| Integrante | Entrega de Backend | Entrega de Frontend | Resultado verificável |
-| --- | --- | --- | --- |
-| [Integrante 1] | `AdminPedidoController` e `AdminFinanceiroController`; auditoria financeira do `DataSeeder` | Revisão final do contrato entre telas e API | `GET /api/admin/pedidos` e `GET /api/admin/financeiro` coerentes com o Kanban |
-| [Integrante 4] | `AdminLoteController`, `AdminCatalogoController` e `AdminClienteController`; ajustes de consultas e DDL | — | CRUD administrativo completo com `POST`, `PUT`, `PATCH` e consultas ordenadas |
-| [Integrante 2] | — | `admin-shell.js`, `admin.css`, `kanban.html` e `kanban.js` | 5 KPIs, 4 colunas, ações rápidas, cancelamento e drill-down com `codigoLoteSnapshot` |
-| [Integrante 5] | — | `lotes.html`/`lotes.js` e `catalogo-admin.html`/`catalogo-admin.js` | Formulário com custo total em tempo real, tabela PEPS e upload Base64 com preview |
-| [Integrante 3] | Validação E2E final: pedido, baixa PEPS, entrega, receita, novo lote e despesa | `financeiro.html`/`financeiro.js`, `README.md`, `DERS_Amazonia_Track.md` e este documento | Banco limpo com 10 lotes (7/2/1), 6 pedidos e 12 lançamentos; documentação versionada |
-
-## 6. Matriz de carga por integrante
-
-| Integrante | Backend | Frontend | Qualidade / documentação | Total de entregas |
-| --- | --- | --- | --- | --- |
-| [Integrante 1] | 4 | 0 | 1 | 5 |
-| [Integrante 2] | 0 | 3 | 0 | 3 |
-| [Integrante 3] | 1 | 2 | 3 | 6 |
-| [Integrante 4] | 3 | 0 | 0 | 3 |
-| [Integrante 5] | 0 | 3 | 0 | 3 |
-| **Total** | **8** | **8** | **4** | **20** |
-
-A aparente concentração de backend no líder é compensada pela coordenação das
-entregas, pela revisão de contrato e pela auditoria financeira; [Integrante 3] concentra o cargo
-de qualidade e documentação, enquanto [Integrante 2] e [Integrante 5] concentram a implementação das
-interfaces.
-
-## 7. Cerimônias e Definition of Done
-
-| Cerimônia | Frequência | Objetivo |
+| Sprint | Objetivo | Entrega principal |
 | --- | --- | --- |
-| Weekly | Semanal | Substitui a Daily: alinhamento de impedimentos e prioridades |
-| Sprint Planning | Início de cada sprint | Seleção do backlog e distribuição entre os integrantes |
-| Sprint Review | Fim de cada sprint | Validação do MVP com o cliente e demonstração por prints |
-| Retrospectiva | Fim de cada sprint | Ajustes de processo e divisão de trabalho |
+| Sprint 1 | Montar a base | Projeto compilando, banco criado e vitrine surgindo |
+| Sprint 2 | Fazer a venda funcionar | Login, pedido com PEPS e PDF na mão do cliente |
+| Sprint 3 | Fechar o ERP | Lotes, Kanban, caixa e documentos da apresentação |
 
-Uma entrega só é considerada concluída quando: compila (`mvnw clean test` para backend),
-não contém conteúdo provisório, segue a identidade visual definida em `tokens.css`, possui
-endpoint ou tela verificável por requisição real, e está versionada no repositório Git.
+## 3. Sprint 1 — Base do projeto
 
-## 8. Rastreabilidade das sprints com os requisitos
+**Meta:** deixar o ambiente pronto e o modelo de dados funcionando.
 
-| Requisito | Sprint 1 | Sprint 2 | Sprint 3 |
-| --- | --- | --- | --- |
-| RF01 — Autenticação no ERP | Modelo `Usuario` e `Role` | `SecurityConfig`, JWT e `AuthController` | Validação de sessão no shell ERP |
-| RF02 — Catálogo com saldo PEPS | `CatalogoService` e query de lotes | `GET /api/catalogo` na vitrine | Filtros e indicadores na tabela administrativa |
-| RF03 — Lotes e despesa automática | `LoteEstoqueService` e semáforo | Lançamento de despesa no seeder | Tela de entrada de lotes e KPIs de câmara fria |
-| RF04 — Pedido B2B PEPS | Modelo `PedidoB2B` e `ItemPedido` | `PedidoB2BService` e desconto PIX | Kanban e drill-down dos lotes reservados |
-| RF05 — Rastreio público | Snapshot do código do lote | Modal de rastreio na vitrine | Validação final do fluxo público |
-| RF06 — Expedição e status | Enums de status | Automação de receita e estorno | Kanban com transições e cancelamento |
-| RF07 — Consolidação financeira | Entidade `LancamentoFinanceiro` | `FinanceiroService` e resumo | Tela de fluxo de caixa e auditoria dos valores |
-| RF08 — Cadastros e PDF | Entidades de catálogo e clientes | Login ERP e romaneio jsPDF | Telas administrativas completas |
-| RNF01 a RNF04 | Design tokens e transações nos serviços | BCrypt, JWT 24h, jsPDF e ACID | Validação E2E, documentação e inspeção em 1920×1080 |
+| Integrante | Tarefa | Como conferimos |
+| --- | --- | --- |
+| Matteus Gordin | Criar o `pom.xml` com Spring Boot 3.5.16 e Java 21, configurar `application.properties`, o banco `amazonia_track_db` e as 7 entidades com seus enums e repositories | `mvnw clean compile` rodando e tabelas criadas pelo `ddl-auto=update` |
+| Willian | Escrever `CatalogoService` e `LoteEstoqueService`, o cálculo de `estoqueDisponivel`, o semáforo de validade e as exceções de regra de negócio | Saldo do catálogo e `StatusValidade` saindo corretos |
+| Jaiel | Montar `tokens.css`, `components.css`, a estrutura de `index.html` e os módulos `api.js` e `ui.js` | Página abrindo com a identidade do Amazônia Track |
+| Ricardo | Montar `admin/login.html` e a base de `admin-shell.js` e `admin.css`, com a checagem do JWT no `localStorage` | Sem token, a página volta para o login |
 
-## 9. Apresentação final
+## 4. Sprint 2 — Venda e rastreabilidade
 
-Conforme as regras do edital, a apresentação dura de 10 a 15 minutos por equipe, com
-sessão de perguntas de até 5 minutos. A demonstração utiliza somente prints, com o
-seguinte roteiro: vitrine atacado, rastreio público, pedido B2B, romaneio PDF, Kanban de
-expedição, drill-down do pedido e fluxo de caixa.
+**Meta:** o cliente conseguir pedir e provar de onde veio o produto.
 
-A equipe deve comparecer com a câmera ligada. O material de apoio é o par
-`DERS_Amazonia_Track.md` e `Divisao_Sprints_Equipe.md`, além do `README.md` com os
-comandos de execução e as credenciais de acesso.
+| Integrante | Tarefa | Como conferimos |
+| --- | --- | --- |
+| Matteus Gordin | Configurar `SecurityConfig`, `JwtService`, `JwtAuthenticationFilter`, `AuthController`, CORS e o `DataSeeder` | Login devolve token; sem token, `/api/admin/**` responde 401 em JSON |
+| Willian | Implementar `PedidoB2BService` e `FinanceiroService`: código `PED-2026-NNN`, baixa fracionada PEPS, 5% no PIX, estorno no cancelamento e receita na entrega | Teste com baixa de 10 unidades de um lote e 5 de outro |
+| Jaiel | Montar `pedido.html` e `pedido.js`, os modais de confirmação e sucesso, o rastreio na vitrine e o PDF com jsPDF | Pedido gerado com `codigosLotes` e romaneio baixado |
+| Ricardo | Montar `kanban.html` e `kanban.js` com os 5 KPIs, as 4 colunas e o modal de drill-down | Pedidos avançando por clique e mostrando `codigoLoteSnapshot` |
+
+## 5. Sprint 3 — ERP completo e fechamento
+
+**Meta:** deixar a operação interna inteira rodando e fechar a documentação.
+
+| Integrante | Tarefa | Como conferimos |
+| --- | --- | --- |
+| Matteus Gordin | Criar os controllers administrativos de pedidos, lotes, catálogo, clientes e financeiro, e revisar os números iniciais do `DataSeeder` | Endpoints `GET`, `POST`, `PUT` e `PATCH` respondendo e caixa equilibrado |
+| Willian | Ajustar as regras: campo `cidade` no pedido, validações de estoque, estorno e resumo financeiro; escrever o teste de integração | `mvnw test` verde e fluxo E2E por chamadas HTTP |
+| Jaiel | Fechar a vitrine: filtros, busca, indicadores de saldo e rastreio; revisar as telas em 1920×1080 | Telas públicas alinhadas e sem texto provisório |
+| Ricardo | Montar `lotes.html`, `catalogo-admin.html` e `financeiro.html`, com custo total em tempo real, upload Base64 e extrato com vínculos | 10 lotes no semáforo 7/2/1 e caixa com receitas, a receber e despesas |
+
+## 6. Matriz de entregas
+
+| Integrante | Sprint 1 | Sprint 2 | Sprint 3 | Total |
+| --- | --- | --- | --- | --- |
+| Matteus Gordin | Base e banco | Segurança e seed | Controllers e integração | 3 |
+| Willian | Serviços de catálogo e lote | Pedido e financeiro | Ajustes e testes | 3 |
+| Jaiel | Identidade e vitrine | Pedido, rastreio e PDF | Revisão das telas públicas | 3 |
+| Ricardo | Login e shell ERP | Kanban e drill-down | Lotes, catálogo e caixa | 3 |
+
+Cada pessoa entregou uma parte em cada sprint. Quando uma tarefa dependia de outra, combinávamos direto, sem esperar uma reunião formal.
+
+## 7. Como trabalhamos
+
+- **Weekly:** uma vez por semana, para dizer o que andou e o que travou.
+- **Planejamento:** no começo do sprint, escolhíamos as tarefas da matriz acima.
+- **Review:** no fim do sprint, mostrávamos a tela ou o endpoint funcionando.
+- **Retrospectiva:** anotávamos o que mudar no sprint seguinte.
+
+Uma tarefa só valia como pronta quando o código compilava, a tela abria, o teste passava e nada ficava com texto de exemplo. Tudo foi para o Git ao final de cada etapa.
+
+## 8. Apresentação
+
+Na apresentação, cada um fala da parte que fez: Matteus abre e fecha, Willian explica a regra PEPS, Jaiel mostra a vitrine e o romaneio, e Ricardo mostra o Kanban e o caixa. O roteiro completo está em `Estrutura_12_Slides.md` e `Roteiro_Falas_Apresentacao.md`.
