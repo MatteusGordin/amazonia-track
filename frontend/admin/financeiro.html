@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Amazônia Track ERP — fluxo de caixa e extrato financeiro consolidado.">
+  <title>Amazônia Track ERP — Fluxo de Caixa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <div id="shell"></div>
+
+  <main class="admin-conteudo" id="conteudo">
+    <section aria-labelledby="titulo-kpis-financeiro">
+      <h2 class="u-visually-hidden" id="titulo-kpis-financeiro">Indicadores financeiros</h2>
+      <div class="kpi-grid" id="kpis-financeiro"></div>
+    </section>
+
+    <section aria-labelledby="titulo-extrato">
+      <h2 class="section__title" id="titulo-extrato">Extrato financeiro consolidado</h2>
+      <div class="admin-filtros" id="filtro-tipo" role="group" aria-label="Filtrar por tipo">
+        <span>Tipo:</span>
+        <button type="button" class="btn btn--ghost btn--sm is-ativo" data-tipo="TODOS">Todos</button>
+        <button type="button" class="btn btn--ghost btn--sm" data-tipo="RECEITA">Receitas</button>
+        <button type="button" class="btn btn--ghost btn--sm" data-tipo="DESPESA">Despesas</button>
+      </div>
+      <div class="admin-filtros" id="filtro-status" role="group" aria-label="Filtrar por status">
+        <span>Status:</span>
+        <button type="button" class="btn btn--ghost btn--sm is-ativo" data-status="TODOS">Todos</button>
+        <button type="button" class="btn btn--ghost btn--sm" data-status="PAGO">Pago</button>
+        <button type="button" class="btn btn--ghost btn--sm" data-status="A_RECEBER">A Receber</button>
+      </div>
+      <div class="table-wrap">
+        <table class="table table--densa">
+          <thead>
+            <tr>
+              <th scope="col">Data</th>
+              <th scope="col">Tipo</th>
+              <th scope="col">Categoria</th>
+              <th scope="col">Descrição</th>
+              <th scope="col">Status</th>
+              <th scope="col" class="num">Valor</th>
+            </tr>
+          </thead>
+          <tbody id="extrato-tbody"></tbody>
+        </table>
+      </div>
+      <div class="confirmacao-linha">
+        <span>Total dos lançamentos exibidos</span>
+        <span id="total-filtrado">—</span>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="financeiro.js"></script>
+</body>
+</html>

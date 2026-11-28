@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Amazônia Track ERP — gestão do catálogo atacado.">
+  <title>Amazônia Track ERP — Catálogo Atacado</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <div id="shell"></div>
+
+  <main class="admin-conteudo" id="conteudo">
+    <section class="card" aria-labelledby="titulo-form-produto">
+      <header class="card__header">
+        <h2 class="card__title" id="titulo-form-produto">Cadastro de Produto Atacado</h2>
+      </header>
+      <div class="card__body">
+        <form id="form-produto" class="admin-form-grid" novalidate>
+          <label class="field field--largo">
+            <span class="field__label">Nome do produto</span>
+            <input class="input" id="produto-nome" required placeholder="Mix Açaí Especial 14% Sólidos - Balde 10L">
+          </label>
+          <label class="field">
+            <span class="field__label">Categoria</span>
+            <select class="select" id="produto-categoria">
+              <option value="ACAI">Açaí</option>
+              <option value="POLPA_REGIONAL">Polpa Regional</option>
+              <option value="MIX_SORVETE">Mix Sorvete</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="field__label">Unidade de medida</span>
+            <select class="select" id="produto-unidade">
+              <option value="BALDE_10L">Balde 10L</option>
+              <option value="CAIXA_10KG">Caixa 10kg</option>
+              <option value="FARDO_12UN">Fardo 12un</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="field__label">Preço atacado (R$)</span>
+            <input class="input" type="number" id="produto-preco" min="0.01" step="0.01" required placeholder="165.00">
+          </label>
+          <label class="field">
+            <span class="field__label">Temperatura ideal</span>
+            <input class="input" id="produto-temperatura" value="-18°C" required>
+          </label>
+          <div class="field field--largo">
+            <span class="field__label">Imagem do produto</span>
+            <div class="preview-imagem" id="area-preview">
+              <span id="preview-placeholder">Nenhuma imagem selecionada</span>
+              <img id="preview-imagem" alt="Prévia da imagem do produto" hidden>
+            </div>
+            <input class="input" type="file" id="imagem-produto" accept="image/*">
+          </div>
+          <div class="admin-form-actions field--largo">
+            <button type="button" class="btn btn--ghost" id="cancelar-edicao" hidden>Cancelar Edição</button>
+            <button type="submit" class="btn btn--primary" id="botao-salvar">Salvar Produto</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section aria-labelledby="titulo-tabela-produtos">
+      <h2 class="section__title" id="titulo-tabela-produtos">Produtos cadastrados</h2>
+      <p class="section__hint">Estoque disponível calculado pela regra PEPS sobre lotes válidos.</p>
+      <div class="table-wrap">
+        <table class="table table--densa">
+          <thead>
+            <tr>
+              <th scope="col">Imagem</th>
+              <th scope="col">Produto</th>
+              <th scope="col">Categoria</th>
+              <th scope="col">Unidade</th>
+              <th scope="col" class="num">Preço Atacado</th>
+              <th scope="col" class="num">Estoque PEPS</th>
+              <th scope="col">Status</th>
+              <th scope="col">Ações</th>
+            </tr>
+          </thead>
+          <tbody id="produtos-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="catalogo-admin.js"></script>
+</body>
+</html>
