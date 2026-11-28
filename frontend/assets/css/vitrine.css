@@ -91,7 +91,9 @@
 }
 
 .secao-catalogo {
-  padding-top: var(--space-10);
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding: var(--space-10) var(--space-6) 0;
 }
 
 .secao-cabecalho {
@@ -364,5 +366,9 @@
 
   .busca {
     width: 100%;
+  }
+
+  .secao-catalogo {
+    padding-inline: var(--space-4);
   }
 }

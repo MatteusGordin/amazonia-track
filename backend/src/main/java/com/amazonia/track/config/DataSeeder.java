@@ -119,16 +119,16 @@ public class DataSeeder implements CommandLineRunner {
     }
 
     private void criarLotes(List<Produto> produtos) {
-        cadastrarLote("LOTE-2026-01A", produtos.get(0), CAMARA_ACAI, 40, 120, "115.00");
-        cadastrarLote("LOTE-2026-01B", produtos.get(1), CAMARA_ACAI, 45, 150, "95.00");
-        cadastrarLote("LOTE-2026-02A", produtos.get(2), CAMARA_POLPAS, 50, 90, "100.00");
-        cadastrarLote("LOTE-2026-02B", produtos.get(3), CAMARA_POLPAS, 55, 80, "92.00");
-        cadastrarLote("LOTE-2026-03A", produtos.get(4), CAMARA_POLPAS, 60, 60, "170.00");
-        cadastrarLote("LOTE-2026-03B", produtos.get(5), CAMARA_POLPAS, 42, 100, "68.00");
-        cadastrarLote("LOTE-2026-04A", produtos.get(0), CAMARA_ACAI, 58, 110, "118.00");
-        cadastrarLote("LOTE-2026-04B", produtos.get(2), CAMARA_POLPAS, 9, 70, "102.00");
-        cadastrarLote("LOTE-2026-05A", produtos.get(4), CAMARA_POLPAS, 12, 50, "175.00");
-        cadastrarLote("LOTE-2026-05B", produtos.get(1), CAMARA_ACAI, 3, 40, "96.00");
+        cadastrarLote("LOTE-2026-01A", produtos.get(0), CAMARA_ACAI, 40, 120, "48.00");
+        cadastrarLote("LOTE-2026-01B", produtos.get(1), CAMARA_ACAI, 45, 150, "40.00");
+        cadastrarLote("LOTE-2026-02A", produtos.get(2), CAMARA_POLPAS, 50, 90, "44.00");
+        cadastrarLote("LOTE-2026-02B", produtos.get(3), CAMARA_POLPAS, 55, 80, "40.00");
+        cadastrarLote("LOTE-2026-03A", produtos.get(4), CAMARA_POLPAS, 60, 60, "70.00");
+        cadastrarLote("LOTE-2026-03B", produtos.get(5), CAMARA_POLPAS, 42, 100, "29.00");
+        cadastrarLote("LOTE-2026-04A", produtos.get(0), CAMARA_ACAI, 58, 110, "49.00");
+        cadastrarLote("LOTE-2026-04B", produtos.get(2), CAMARA_POLPAS, 9, 70, "44.00");
+        cadastrarLote("LOTE-2026-05A", produtos.get(4), CAMARA_POLPAS, 12, 50, "72.00");
+        cadastrarLote("LOTE-2026-05B", produtos.get(1), CAMARA_ACAI, 3, 40, "40.00");
     }
 
     private void cadastrarLote(String codigoLote, Produto produto, String camaraFria,
@@ -149,31 +149,39 @@ public class DataSeeder implements CommandLineRunner {
 
     private void criarPedidos(List<ClienteB2B> clientes, List<Produto> produtos) {
         pedidoService.criarPedido(pedidoRequest(clientes.get(0), FormaPagamento.PIX_AVISTA,
-                produtos.get(0), 12));
+                List.of(item(produtos.get(0), 60), item(produtos.get(5), 40))));
 
         PedidoB2BResponse separacao = pedidoService.criarPedido(pedidoRequest(clientes.get(1),
-                FormaPagamento.FATURADO_15D, produtos.get(2), 10));
+                FormaPagamento.FATURADO_15D,
+                List.of(item(produtos.get(2), 50), item(produtos.get(3), 40))));
         pedidoService.atualizarStatus(separacao.id(), StatusPedido.SEPARACAO_CAMARA);
 
         PedidoB2BResponse emRota = pedidoService.criarPedido(pedidoRequest(clientes.get(2),
-                FormaPagamento.PIX_AVISTA, produtos.get(4), 6));
+                FormaPagamento.PIX_AVISTA,
+                List.of(item(produtos.get(4), 25), item(produtos.get(1), 50))));
         pedidoService.atualizarStatus(emRota.id(), StatusPedido.SEPARACAO_CAMARA);
         pedidoService.atualizarStatus(emRota.id(), StatusPedido.EM_ROTA);
 
         PedidoB2BResponse entregaPix = pedidoService.criarPedido(pedidoRequest(clientes.get(3),
-                FormaPagamento.PIX_AVISTA, produtos.get(1), 15));
+                FormaPagamento.PIX_AVISTA,
+                List.of(item(produtos.get(0), 70), item(produtos.get(4), 30))));
         pedidoService.atualizarStatus(entregaPix.id(), StatusPedido.ENTREGUE);
 
         PedidoB2BResponse entregaFaturada = pedidoService.criarPedido(pedidoRequest(clientes.get(0),
-                FormaPagamento.FATURADO_30D, produtos.get(3), 8));
+                FormaPagamento.FATURADO_30D,
+                List.of(item(produtos.get(1), 90), item(produtos.get(2), 70))));
         pedidoService.atualizarStatus(entregaFaturada.id(), StatusPedido.ENTREGUE);
 
         pedidoService.criarPedido(pedidoRequest(clientes.get(1), FormaPagamento.FATURADO_15D,
-                produtos.get(5), 14));
+                List.of(item(produtos.get(3), 30), item(produtos.get(5), 50))));
+    }
+
+    private ItemPedidoRequest item(Produto produto, int quantidade) {
+        return new ItemPedidoRequest(produto.getId(), quantidade);
     }
 
     private PedidoB2BRequest pedidoRequest(ClienteB2B cliente, FormaPagamento formaPagamento,
-                                           Produto produto, int quantidade) {
+                                           List<ItemPedidoRequest> itens) {
         return new PedidoB2BRequest(
                 cliente.getId(),
                 cliente.getNomeFantasia(),
@@ -182,6 +190,6 @@ public class DataSeeder implements CommandLineRunner {
                 cliente.getCidade(),
                 formaPagamento,
                 LocalDate.now().plusDays(3),
-                List.of(new ItemPedidoRequest(produto.getId(), quantidade)));
+                itens);
     }
 }

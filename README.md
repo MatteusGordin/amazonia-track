@@ -1,87 +1,128 @@
 # amazonia-track
 
-Monorepo do projeto **Amazonia Track**.
+Plataforma B2B da **Amazônia Track** para distribuição atacadista de açaí e polpas
+regionais no Pará. O sistema cobre desde a vitrine pública de pedidos até o ERP interno
+de expedição, com rastreabilidade sanitária de lotes por PEPS (Primeiro que Entra,
+Primeiro que Sai) e integração automática entre estoque e fluxo de caixa.
+
+## Visão geral
+
+- **Vitrine pública**: catálogo atacado com saldo válido calculado em tempo real, busca,
+  filtros, pedido rápido B2B e consulta de rastreio por código.
+- **Pedido B2B**: baixa fracionada PEPS com gravação do código exato de cada lote
+  (`codigoLoteSnapshot`), desconto comercial de 5% no PIX à vista e romaneio em PDF com
+  certificado de rastreabilidade.
+- **ERP**: expedição em Kanban, gestão de lotes/câmara fria, catálogo e fluxo de caixa.
+- **Regras automáticas**: entrada de lote gera despesa `PRODUCAO_LOTE`; entrega gera
+  receita `VENDA_B2B` (`PAGO` no PIX, `A_RECEBER` no faturado); cancelamento estorna o
+  estoque reservado.
+
+As regras de negócio do desafio estão em `docs/`.
+
+## Arquitetura
 
 ```
 amazonia-track/
-├── backend/     # Java 21 · Spring Boot 3 · Maven · PostgreSQL · Security · JWT · Lombok
-├── frontend/    # HTML5 semântico · CSS3 modular · JavaScript ES6+ (vanilla, sem frameworks)
-└── docs/        # PDFs do desafio (regras de negócio — etapa seguinte)
+├── backend/
+│   └── src/main/java/com/amazonia/track/
+│       ├── controller/    REST público e /api/admin/**
+│       ├── service/       regras transacionais (@Transactional)
+│       ├── repository/    Spring Data JPA + query PEPS
+│       ├── model/         entidades JPA
+│       ├── enums/         status, categorias, formas de pagamento
+│       ├── dto/           requests/responses com campos calculados
+│       ├── exception/     RegraNegocioException + @RestControllerAdvice
+│       ├── security/      JwtService, filtro e SecurityConfig
+│       └── config/        DataSeeder
+└── frontend/
+    ├── index.html, pedido.html        área pública
+    ├── admin/                          ERP (shell + 4 módulos)
+    └── assets/{css,js}/               tokens, componentes e módulos ES6
 ```
 
-## Estado atual
+**Backend**: Java 21, Spring Boot 3.5.16, Maven Wrapper 3.9.9, PostgreSQL, Spring
+Security com JWT JJWT 0.12.6, Lombok e validação Bean Validation. Transações ACID nas
+operações de pedido, lote e financeiro.
 
-Esta é a **base do projeto**: estrutura, configuração e identidade visual. As regras de
-negócio descritas em `docs/` ainda não foram implementadas.
+**Frontend**: HTML5 semântico, CSS3 modular (`tokens.css` → `components.css` → folhas
+por tela) e JavaScript ES6+ Vanilla com `fetch`. Sem frameworks e sem etapa de build.
+Identidade visual agroindustrial: roxo açaí profundo, verde floresta, tipografia
+Plus Jakarta Sans/Inter e numeral tabular em valores e lotes.
 
-## Base visual
+## Credenciais e acesso
 
-- `frontend/assets/css/tokens.css` — paleta, tipografia, espaçamento, raios, sombras e
-  a semântica de validade PEPS (seguro / alerta / crítico).
-- `frontend/assets/css/components.css` — botões, badges, cards, tabelas densas, modais
-  e toasts não-bloqueantes.
-- `frontend/index.html` — página semântica que serve como vitrine dos componentes base.
+| Recurso | Valor |
+| --- | --- |
+| ERP | `admin@amazoniatrack.com.br` / `Amz@2026` |
+| Banco | `jdbc:postgresql://localhost:5432/amazonia_track_db` |
+| Usuário do banco | `postgres` (senha apenas no `.env` local, ignorado pelo Git) |
+| JWT | 24 horas |
 
-Fonte: Google Fonts **Plus Jakarta Sans** (títulos) e **Inter** (dados/tabelas).
-Valores financeiros e lotes usam `font-variant-numeric: tabular-nums`.
+## Como executar
 
-## Backend
+### Backend
 
-Requisitos: **JDK 21+** e **PostgreSQL**. O Maven não é necessário: use o Wrapper
-incluído (`mvnw` / `mvnw.cmd`, fixado na versão 3.9.9). Também há uma instalação local
-em `C:\Users\USER\tools\apache-maven-3.9.9`.
+Requisitos: JDK 21+ e PostgreSQL com o banco `amazonia_track_db` criado.
 
 ```powershell
 cd backend
+.\mvnw.cmd clean test
 .\mvnw.cmd spring-boot:run
 ```
 
-O banco `amazonia_track_db` foi criado no PostgreSQL local. As credenciais ficam no
-`.env` da raiz (ignorado pelo Git) e são importadas automaticamente via
-`spring.config.import`. O modelo de dados é criado com `ddl-auto=update`.
+API em `http://localhost:8080/api`. Variáveis de ambiente em `.env.example`; o `.env`
+da raiz é importado automaticamente via `spring.config.import`.
 
-Configuração via variáveis de ambiente (veja `.env.example`):
+### Frontend
 
-| Variável | Padrão |
-| --- | --- |
-| `DB_URL` | `jdbc:postgresql://localhost:5432/amazonia_track_db` |
-| `DB_USERNAME` | `postgres` |
-| `DB_PASSWORD` | *(vazio)* |
-| `JPA_DDL_AUTO` | `update` |
-| `JWT_SECRET` | *(vazio — obrigatório preencher ao ativar o JWT)* |
-| `JWT_EXPIRATION_MS` | `3600000` |
-| `SERVER_PORT` | `8080` |
+Sem build. Use um servidor estático (necessário para os módulos ES6):
 
 ```powershell
-.\mvnw.cmd test
+cd frontend
+python -m http.server 5500
 ```
 
-Os testes usam H2 em memória (`src/test/resources/application.properties`), então não
-exigem PostgreSQL rodando.
+- Vitrine: `http://localhost:5500/index.html`
+- Pedido B2B: `http://localhost:5500/pedido.html`
+- ERP: `http://localhost:5500/admin/login.html`
 
-## Modelo de dados
+O CORS do backend aceita `http://localhost:*`, `http://127.0.0.1:*` e origens locais
+`null`.
 
-Entidades em `backend/src/main/java/com/amazonia/track/model` e enums em `.../enums`:
-`Usuario`, `ClienteB2B`, `Produto`, `LoteEstoque`, `PedidoB2B`, `ItemPedido` e
-`LancamentoFinanceiro`. Repositories em `.../repository`.
+## Massa inicial
 
-`LoteEstoqueRepository.findLotesDisponiveisPorProduto` implementa a regra PEPS: filtra
-`quantidadeAtual > 0` e `dataValidade >= CURRENT_DATE`, ordenando por `dataValidade ASC`
-e, portanto, nunca seleciona lotes vencidos.
+`DataSeeder` roda apenas quando a tabela de usuários está vazia: 1 administrador,
+4 clientes B2B da região, 6 produtos, 10 lotes (7 `NORMAL`, 2 `ALERTA`, 1 `CRITICO`),
+6 pedidos (2 `ORCAMENTO`, 1 `SEPARACAO_CAMARA`, 1 `EM_ROTA`, 2 `ENTREGUE`) e 12
+lançamentos financeiros.
 
-## API e segurança
+Valores iniciais: receitas liquidadas R$ 17.812,50, a receber R$ 22.570,00 e despesas
+de produção R$ 39.690,00. O saldo líquido negativo reflete o investimento inicial em
+estoque da câmara fria; o valor a receber já cobre integralmente esse investimento.
 
-Login: `POST /api/auth/login` com `{ "email": "admin@amazoniatrack.com.br", "senha": "Amz@2026" }`.
-Envie o JWT (24h) no header `Authorization: Bearer <token>` nas rotas administrativas.
+## API
 
-Públicas: `GET /api/catalogo`, `POST /api/pedidos/novo` e
-`GET /api/pedidos/rastrear/{codigoPedido}`. Protegidas: `/api/admin/**` (pedidos, lotes,
-catálogo, financeiro e clientes). Erros são JSON padronizados: 400 (regra/validação),
-401 (token ausente ou inválido), 403 (sem permissão) e 404 (não encontrado).
+- Públicas: `POST /api/auth/login`, `GET /api/catalogo`, `POST /api/pedidos/novo`,
+  `GET /api/pedidos/rastrear/{codigoPedido}`.
+- Protegidas: `/api/admin/pedidos`, `/api/admin/lotes`, `/api/admin/catalogo`,
+  `/api/admin/financeiro`, `/api/admin/clientes`.
+- Erros padronizados em JSON: 400 (regra/validação), 401 (token ausente/inválido),
+  403 (sem permissão) e 404 (não encontrado).
 
-A massa inicial (`DataSeeder`) é aplicada somente quando a tabela de usuários está vazia.
+## Validação
 
-## Frontend
+- `.\mvnw.cmd clean test`: 3 testes, incluindo integração PEPS (baixa 10 + 5).
+- Fluxo E2E por requisições reais: pedido → baixa fracionada → Kanban até `ENTREGUE` →
+  receita automática → novo lote → despesa automática.
+- Inspeção visual em 1920×1080 de todas as páginas, com KPIs e tabelas alinhados e
+  numeral tabular.
 
-Sem etapa de build: abra `frontend/index.html` no navegador, ou sirva a pasta com qualquer
-servidor estático (ex.: `python -m http.server` dentro de `frontend/`).
+## Roteiro de 7 prints para apresentação
+
+1. **Vitrine atacado** — catálogo com saldos válidos, badges `-18°C` e preços tabulares.
+2. **Rastreio público** — modal com status, itens e códigos exatos dos lotes sanitários.
+3. **Pedido B2B** — seleção de itens, formulário do comprador e resumo com 5% no PIX.
+4. **Romaneio PDF** — sucesso do pedido com lotes PEPS reservados e certificado baixado.
+5. **Kanban de expedição** — 5 KPIs, 4 colunas e cards com ações rápidas.
+6. **Drill-down do pedido** — tabela com `codigoLoteSnapshot`, quantidade e subtotal.
+7. **Fluxo de caixa** — KPIs e extrato com vínculos `PED-2026-XXX` / `LOTE-2026-XXA`.
