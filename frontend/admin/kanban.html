@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Amazônia Track ERP — expedição e acompanhamento de pedidos B2B.">
+  <title>Amazônia Track ERP — Expedição & Pedidos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <div id="shell"></div>
+
+  <main class="admin-conteudo" id="conteudo">
+    <section aria-labelledby="titulo-kpis">
+      <h2 class="u-visually-hidden" id="titulo-kpis">Indicadores de expedição</h2>
+      <div class="kpi-grid" id="kpis"></div>
+    </section>
+
+    <section aria-labelledby="titulo-esteira">
+      <h2 class="section__title" id="titulo-esteira">Esteira de expedição</h2>
+      <p class="section__hint">Avanço de etapa em um clique. O cancelamento estorna os lotes reservados.</p>
+      <div class="kanban-filtros">
+        <label>
+          <input type="checkbox" id="mostrar-cancelados">
+          Mostrar pedidos cancelados
+        </label>
+      </div>
+      <div class="kanban" id="kanban"></div>
+    </section>
+
+    <section class="cancelados" id="cancelados" aria-labelledby="titulo-cancelados" hidden>
+      <h2 class="section__title" id="titulo-cancelados">Pedidos cancelados</h2>
+      <div class="cancelados-lista" id="cancelados-lista"></div>
+    </section>
+  </main>
+
+  <div class="modal" id="modal-drilldown" role="dialog" aria-modal="true" aria-labelledby="titulo-drilldown" aria-hidden="true">
+    <div class="modal__dialog modal__dialog--largo">
+      <header class="modal__header">
+        <h2 class="modal__title" id="titulo-drilldown">Detalhes do pedido</h2>
+        <button type="button" class="modal__close" data-modal-close aria-label="Fechar modal">&times;</button>
+      </header>
+      <div class="modal__body">
+        <div id="drilldown-conteudo"></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="kanban.js"></script>
+</body>
+</html>

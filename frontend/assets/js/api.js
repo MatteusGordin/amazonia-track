@@ -108,3 +108,62 @@ export function post(caminho, corpo, opcoes = {}) {
         body: JSON.stringify(corpo)
     });
 }
+
+function redirecionarParaLogin() {
+    localStorage.removeItem('amazonia_token');
+    localStorage.removeItem('amazonia_usuario');
+    const caminho = window.location.pathname;
+    if (caminho.endsWith('login.html')) {
+        return;
+    }
+    window.location.href = caminho.includes('/admin/') ? 'login.html' : 'admin/login.html';
+}
+
+async function requestAutenticado(caminho, opcoes = {}) {
+    try {
+        return await request(caminho, {
+            ...opcoes,
+            headers: {
+                ...headersAutenticados(),
+                ...(opcoes.headers || {})
+            }
+        });
+    } catch (erro) {
+        if (erro instanceof ApiError && (erro.status === 401 || erro.status === 403)) {
+            redirecionarParaLogin();
+        }
+        throw erro;
+    }
+}
+
+export function getAuth(caminho, opcoes = {}) {
+    return requestAutenticado(caminho, { ...opcoes, method: 'GET' });
+}
+
+export function postAuth(caminho, corpo, opcoes = {}) {
+    return requestAutenticado(caminho, {
+        ...opcoes,
+        method: 'POST',
+        body: JSON.stringify(corpo)
+    });
+}
+
+export function putAuth(caminho, corpo, opcoes = {}) {
+    return requestAutenticado(caminho, {
+        ...opcoes,
+        method: 'PUT',
+        body: JSON.stringify(corpo)
+    });
+}
+
+export function patchAuth(caminho, corpo, opcoes = {}) {
+    return requestAutenticado(caminho, {
+        ...opcoes,
+        method: 'PATCH',
+        body: JSON.stringify(corpo)
+    });
+}
+
+export function deleteAuth(caminho, opcoes = {}) {
+    return requestAutenticado(caminho, { ...opcoes, method: 'DELETE' });
+}
