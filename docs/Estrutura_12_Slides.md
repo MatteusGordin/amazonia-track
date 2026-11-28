@@ -3,7 +3,7 @@
 **II Business Challenge Summit — terça, 01/12, às 20h**
 **Apresentação:** 13 minutos + até 5 minutos de perguntas
 **Curso:** Análise e Desenvolvimento de Sistemas — FAAMA
-**Equipe:** Matteus Gordin, Willian, Jaiel e Ricardo
+**Equipe:** Matteus Gordin de Abrantes Nascimento Mourão, Willian Lima Brandão, Jaiel Santos Cardoso Filho e Ricardo Saavedra Lima
 **Orientador:** Prof. Adriell Amaral Silva Rocha
 
 Use 16:9. Título em Plus Jakarta Sans, dados em Inter. Roxo `#3B0D36` no fundo da capa e nos títulos; verde `#14532D` nos subtítulos; fundo claro `#F8FAFC` no restante. Nada de degrade nem imagem de banco de imagens.
@@ -110,13 +110,13 @@ Use 16:9. Título em Plus Jakarta Sans, dados em Inter. Roxo `#3B0D36` no fundo 
 
 **Prints:** 1 do lado esquerdo e 2 do lado direito, do mesmo tamanho.
 
-**Fala:** Jaiel — 05:15 a 06:55
+**Fala:** Willian — 05:15 a 06:55
 
 ---
 
 ### Slide 8 — Romaneio em PDF
 
-- Pedido ganha código `PED-2026-XXX`
+- Pedido ganha código PED-2026-XXX
 - Aparecem os lotes reservados
 - PDF sai direto do navegador
 - Traz cliente, itens, lote e total
@@ -136,7 +136,7 @@ Use 16:9. Título em Plus Jakarta Sans, dados em Inter. Roxo `#3B0D36` no fundo 
 
 **Print:** 5, com o modal de detalhes aberto.
 
-**Fala:** Ricardo — 08:30 a 09:45
+**Fala:** Jaiel — 08:30 a 09:45
 
 ---
 
@@ -149,7 +149,7 @@ Use 16:9. Título em Plus Jakarta Sans, dados em Inter. Roxo `#3B0D36` no fundo 
 
 **Prints:** 6 à esquerda e 7 à direita.
 
-**Fala:** Ricardo — 09:45 a 10:55
+**Fala:** Jaiel — 09:45 a 10:55
 
 ---
 
@@ -162,7 +162,7 @@ Use 16:9. Título em Plus Jakarta Sans, dados em Inter. Roxo `#3B0D36` no fundo 
 
 **Visual:** DER do DERS em imagem + uma seta para a API. Sem print.
 
-**Fala:** Willian — 10:55 a 12:10
+**Fala:** Matteus — 10:55 a 12:10
 
 ---
 
@@ -181,8 +181,8 @@ Use 16:9. Título em Plus Jakarta Sans, dados em Inter. Roxo `#3B0D36` no fundo 
 
 | Tempo | Quem fala | Slides |
 | --- | --- | --- |
-| 00:00 a 03:15 | Matteus Gordin | 1 a 4 |
-| 03:15 a 05:15 e 10:55 a 12:10 | Willian | 5, 6 e 11 |
-| 05:15 a 08:30 | Jaiel | 7 e 8 |
-| 08:30 a 10:55 e 12:10 a 13:00 | Ricardo | 9, 10 e 12 |
+| 00:00 a 03:15 e 10:55 a 12:10 | Matteus Gordin | 1 a 4 e 11 |
+| 03:15 a 06:55 | Willian | 5, 6 e 7 |
+| 06:55 a 10:55 | Jaiel | 8, 9 e 10 |
+| 12:10 a 13:00 | Ricardo | 12 |
 | **13:00** | **Total** | **12 slides** |
