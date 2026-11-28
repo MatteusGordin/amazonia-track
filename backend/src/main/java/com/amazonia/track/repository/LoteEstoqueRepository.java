@@ -11,6 +11,8 @@ public interface LoteEstoqueRepository extends JpaRepository<LoteEstoque, Long> 
 
     Optional<LoteEstoque> findByCodigoLote(String codigoLote);
 
+    List<LoteEstoque> findAllByOrderByDataValidadeAsc();
+
     @Query("SELECT l FROM LoteEstoque l "
             + "WHERE l.produto.id = :produtoId "
             + "AND l.quantidadeAtual > 0 "
