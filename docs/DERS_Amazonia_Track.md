@@ -2,7 +2,12 @@
 
 **Projeto:** Amazônia Track — Sistema de Rastreabilidade de Lotes e Vendas B2B para Distribuidora de Polpas e Açaí
 **Curso:** Análise e Desenvolvimento de Sistemas — FAAMA
-**Equipe:** Matteus Gordin de Abrantes Nascimento Mourão, Julia Pontes Brasil de Sousa, Ana Carolina Duarte Passos, Andrey Ferreira dos Santos e Willian Lima Brandão
+**Equipe:**
+- `[Nome Completo do Integrante 1]`
+- `[Nome Completo do Integrante 2]`
+- `[Nome Completo do Integrante 3]`
+- `[Nome Completo do Integrante 4]`
+- `[Nome Completo do Integrante 5]`
 **Orientador:** Prof. Humberto Caio Camilo Leão
 **Data:** Novembro de 2026
 **Versão:** 1.0
