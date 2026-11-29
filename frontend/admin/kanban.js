@@ -15,6 +15,12 @@ const PROXIMA_ETAPA = {
     EM_ROTA: 'ENTREGUE'
 };
 
+const ETAPA_ANTERIOR = {
+    ENTREGUE: 'EM_ROTA',
+    EM_ROTA: 'SEPARACAO_CAMARA',
+    SEPARACAO_CAMARA: 'ORCAMENTO'
+};
+
 const ROTULOS = {
     ORCAMENTO: 'Orçamento',
     SEPARACAO_CAMARA: 'Separação na câmara',
@@ -73,6 +79,7 @@ function renderizarKpis() {
 
 function cartaoPedido(pedido) {
     const proximo = PROXIMA_ETAPA[pedido.status];
+    const anterior = ETAPA_ANTERIOR[pedido.status];
     const podeCancelar = pedido.status !== 'ENTREGUE' && pedido.status !== 'CANCELADO';
     const condicao = CONDICOES[pedido.formaPagamento] || pedido.formaPagamento || '—';
 
@@ -86,6 +93,7 @@ function cartaoPedido(pedido) {
         <strong class="kanban-card__valor">${formatarMoeda(pedido.valorTotal)}</strong>
         <p class="section__hint">Entrega prevista: ${formatarData(pedido.dataEntregaPrevista)}</p>
         <div class="kanban-card__acoes">
+            ${anterior ? `<button type="button" class="btn btn--voltar btn--sm" data-acao="voltar" data-id="${pedido.id}">Voltar</button>` : ''}
             ${proximo ? `<button type="button" class="btn btn--primary btn--sm" data-acao="avancar" data-id="${pedido.id}">Avançar</button>` : ''}
             ${podeCancelar ? `<button type="button" class="btn btn--ghost btn--sm" data-acao="cancelar" data-id="${pedido.id}">Cancelar</button>` : ''}
             <button type="button" class="btn btn--outline btn--sm" data-acao="detalhes" data-id="${pedido.id}">Ver Lotes / Romaneio</button>
@@ -178,9 +186,24 @@ async function avancarPedido(id) {
     }
 }
 
+async function voltarPedido(id) {
+    const pedido = pedidos.find((item) => item.id === id);
+    const anterior = pedido && ETAPA_ANTERIOR[pedido.status];
+    if (!anterior) {
+        return;
+    }
+    try {
+        await putAuth(`/admin/pedidos/${id}/status`, { status: anterior });
+        adminToast('Etapa atualizada', `${pedido.codigoPedido} voltou para ${ROTULOS[anterior]}.`);
+        await carregar();
+    } catch (erro) {
+        adminToast('Falha ao voltar pedido', erro.message, 'danger');
+    }
+}
+
 async function cancelarPedido(id) {
     const pedido = pedidos.find((item) => item.id === id);
-    if (!pedido || !window.confirm(`Cancelar ${pedido.codigoPedido}? Os lotes reservados serão estornados.`)) {
+    if (!pedido || !window.confirm('Deseja realmente cancelar este pedido e estornar os lotes reservados?')) {
         return;
     }
     try {
@@ -201,6 +224,8 @@ function configurarEventos() {
         const id = Number(botao.dataset.id);
         if (botao.dataset.acao === 'avancar') {
             avancarPedido(id);
+        } else if (botao.dataset.acao === 'voltar') {
+            voltarPedido(id);
         } else if (botao.dataset.acao === 'cancelar') {
             cancelarPedido(id);
         } else if (botao.dataset.acao === 'detalhes') {

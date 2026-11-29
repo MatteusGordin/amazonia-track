@@ -33,6 +33,12 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional(readOnly = true)
 public class PedidoB2BService {
 
+    private static final List<StatusPedido> ETAPAS = List.of(
+            StatusPedido.ORCAMENTO,
+            StatusPedido.SEPARACAO_CAMARA,
+            StatusPedido.EM_ROTA,
+            StatusPedido.ENTREGUE);
+
     private final PedidoB2BRepository pedidoRepository;
     private final ClienteB2BRepository clienteRepository;
     private final ProdutoRepository produtoRepository;
@@ -111,7 +117,11 @@ public class PedidoB2BService {
                 .orElseThrow(() -> new RecursoNaoEncontradoException("Pedido não encontrado: " + pedidoId));
         StatusPedido statusAnterior = pedido.getStatus();
 
-        if (novoStatus == StatusPedido.CANCELADO && statusAnterior != StatusPedido.CANCELADO) {
+        if (novoStatus == statusAnterior) {
+            return toResponse(pedido);
+        }
+
+        if (novoStatus == StatusPedido.CANCELADO) {
             for (ItemPedido item : pedido.getItens()) {
                 LoteEstoque lote = item.getLoteAlocado();
                 if (lote != null) {
@@ -119,18 +129,30 @@ public class PedidoB2BService {
                     loteRepository.save(lote);
                 }
             }
-        }
-
-        if (novoStatus == StatusPedido.ENTREGUE && statusAnterior != StatusPedido.ENTREGUE) {
-            StatusPagamento statusPagamento = pedido.getFormaPagamento() == FormaPagamento.PIX_AVISTA
-                    ? StatusPagamento.PAGO
-                    : StatusPagamento.A_RECEBER;
-            financeiroService.registrarReceitaAutomatica(
-                    "Venda B2B " + pedido.getCodigoPedido(),
-                    pedido.getValorTotal(),
-                    CategoriaFinanceira.VENDA_B2B,
-                    statusPagamento,
-                    pedido.getId());
+            if (statusAnterior == StatusPedido.ENTREGUE) {
+                financeiroService.estornarReceitaPorPedido(pedido.getId());
+            }
+        } else if (ETAPAS.indexOf(novoStatus) == ETAPAS.indexOf(statusAnterior) - 1
+                && ETAPAS.indexOf(statusAnterior) > 0) {
+            if (statusAnterior == StatusPedido.ENTREGUE) {
+                financeiroService.estornarReceitaPorPedido(pedido.getId());
+            }
+        } else if (ETAPAS.indexOf(statusAnterior) >= 0
+                && ETAPAS.indexOf(novoStatus) > ETAPAS.indexOf(statusAnterior)) {
+            if (novoStatus == StatusPedido.ENTREGUE) {
+                StatusPagamento statusPagamento = pedido.getFormaPagamento() == FormaPagamento.PIX_AVISTA
+                        ? StatusPagamento.PAGO
+                        : StatusPagamento.A_RECEBER;
+                financeiroService.registrarReceitaAutomatica(
+                        "Venda B2B " + pedido.getCodigoPedido(),
+                        pedido.getValorTotal(),
+                        CategoriaFinanceira.VENDA_B2B,
+                        statusPagamento,
+                        pedido.getId());
+            }
+        } else {
+            throw new RegraNegocioException(
+                    "Transição de status inválida: " + statusAnterior + " -> " + novoStatus);
         }
 
         pedido.setStatus(novoStatus);

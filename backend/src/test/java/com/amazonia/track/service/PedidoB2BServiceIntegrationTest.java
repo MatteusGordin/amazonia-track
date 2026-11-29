@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import com.amazonia.track.dto.ItemPedidoRequest;
+import com.amazonia.track.dto.LancamentoFinanceiroResponse;
 import com.amazonia.track.dto.PedidoB2BRequest;
 import com.amazonia.track.dto.PedidoB2BResponse;
 import com.amazonia.track.dto.ResumoFinanceiroResponse;
@@ -87,6 +88,55 @@ class PedidoB2BServiceIntegrationTest {
                 criarPedidoRequest(produto, 15, FormaPagamento.FATURADO_30D)))
                 .isInstanceOf(RegraNegocioException.class)
                 .hasMessageContaining("Saldo disponível: 4");
+    }
+
+    @Test
+    void deveVoltarUmaEtapaSemAlterarLotesOuDuplicarReceita() {
+        Produto produto = criarProduto();
+        loteService.cadastrarLote(criarLote("LOTE-TESTE-04", produto, 20, 10, "40.00"));
+        loteService.cadastrarLote(criarLote("LOTE-TESTE-05", produto, 40, 10, "42.00"));
+
+        PedidoB2BResponse pedido = pedidoService.criarPedido(
+                criarPedidoRequest(produto, 15, FormaPagamento.FATURADO_15D));
+        assertThat(saldo("LOTE-TESTE-04")).isZero();
+        assertThat(saldo("LOTE-TESTE-05")).isEqualTo(5);
+
+        pedidoService.atualizarStatus(pedido.id(), StatusPedido.SEPARACAO_CAMARA);
+        pedidoService.atualizarStatus(pedido.id(), StatusPedido.EM_ROTA);
+        PedidoB2BResponse entregue = pedidoService.atualizarStatus(pedido.id(), StatusPedido.ENTREGUE);
+        assertThat(entregue.status()).isEqualTo(StatusPedido.ENTREGUE);
+        assertThat(receitas(pedido.id())).hasSize(1);
+        assertThat(financeiroService.obterResumoConsolidado().totalAReceber())
+                .isEqualByComparingTo("1500.00");
+
+        PedidoB2BResponse voltou = pedidoService.atualizarStatus(pedido.id(), StatusPedido.EM_ROTA);
+        assertThat(voltou.status()).isEqualTo(StatusPedido.EM_ROTA);
+        assertThat(saldo("LOTE-TESTE-04")).isZero();
+        assertThat(saldo("LOTE-TESTE-05")).isEqualTo(5);
+        assertThat(receitas(pedido.id())).isEmpty();
+        assertThat(financeiroService.obterResumoConsolidado().totalAReceber())
+                .isEqualByComparingTo("0.00");
+
+        pedidoService.atualizarStatus(pedido.id(), StatusPedido.ENTREGUE);
+        assertThat(receitas(pedido.id())).hasSize(1);
+
+        pedidoService.atualizarStatus(pedido.id(), StatusPedido.EM_ROTA);
+        assertThatThrownBy(() -> pedidoService.atualizarStatus(pedido.id(), StatusPedido.ORCAMENTO))
+                .isInstanceOf(RegraNegocioException.class)
+                .hasMessageContaining("Transição de status inválida");
+
+        assertThat(pedidoService.atualizarStatus(pedido.id(), StatusPedido.SEPARACAO_CAMARA).status())
+                .isEqualTo(StatusPedido.SEPARACAO_CAMARA);
+        assertThat(pedidoService.atualizarStatus(pedido.id(), StatusPedido.ORCAMENTO).status())
+                .isEqualTo(StatusPedido.ORCAMENTO);
+        assertThat(saldo("LOTE-TESTE-04")).isZero();
+        assertThat(saldo("LOTE-TESTE-05")).isEqualTo(5);
+    }
+
+    private List<LancamentoFinanceiroResponse> receitas(Long pedidoId) {
+        return financeiroService.obterResumoConsolidado().lancamentos().stream()
+                .filter(lancamento -> pedidoId.equals(lancamento.pedidoId()))
+                .toList();
     }
 
     private Produto criarProduto() {

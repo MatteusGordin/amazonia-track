@@ -51,6 +51,15 @@ public class FinanceiroService {
         return lancamentoRepository.save(lancamento);
     }
 
+    @Transactional
+    public void estornarReceitaPorPedido(Long pedidoId) {
+        List<LancamentoFinanceiro> lancamentos = lancamentoRepository.findByPedidoId(pedidoId);
+        lancamentoRepository.deleteAll(lancamentos.stream()
+                .filter(lancamento -> lancamento.getTipo() == TipoLancamento.RECEITA)
+                .filter(lancamento -> lancamento.getCategoria() == CategoriaFinanceira.VENDA_B2B)
+                .toList());
+    }
+
     public ResumoFinanceiroResponse obterResumoConsolidado() {
         List<LancamentoFinanceiro> lancamentos = lancamentoRepository.findAllByOrderByDataRegistroDescIdDesc();
 
