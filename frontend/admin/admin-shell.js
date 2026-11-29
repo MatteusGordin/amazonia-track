@@ -65,13 +65,7 @@ export function montarShell({ titulo, pagina, aoAtualizar } = {}) {
     raiz.innerHTML = `<aside class="sidebar">
         <div class="sidebar__marca">
             <span class="brand__marca" aria-hidden="true">
-                <svg class="brand__emblem" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <rect width="40" height="40" rx="8" fill="#3B0D36"/>
-                    <path d="M11.5 28.5C18.5 28.5 25.5 23.5 29 12.5C21.5 12.5 14.5 18 11.5 28.5Z" fill="#14532D" stroke="#FFFFFF" stroke-opacity="0.35"/>
-                    <path d="M11.5 28.5C17 22.5 23 17 29 12.5" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round"/>
-                    <path d="M13 32.5H27M17 35.5H23" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.4" stroke-linecap="round"/>
-                    <circle cx="28.5" cy="12" r="1.6" fill="#FFFFFF"/>
-                </svg>
+                <img class="brand__emblem" src="../assets/img/marca.svg?v=3" alt="">
             </span>
             <span class="brand__bloco">
                 <span class="brand__name">Amazônia <strong>Track</strong></span>

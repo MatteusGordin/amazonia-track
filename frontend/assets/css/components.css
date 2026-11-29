@@ -122,22 +122,23 @@ body.is-modal-open { overflow: hidden; }
   gap: var(--space-3);
   color: var(--color-text);
   font-family: var(--font-display);
-  font-weight: var(--weight-bold);
-  text-decoration: none;
+  font-weight: 800;
+  text-decoration: none !important;
 }
 
 .brand:hover,
 .brand:focus,
-.brand:active {
+.brand:active,
+.brand:visited {
   color: var(--color-text);
-  text-decoration: none;
+  text-decoration: none !important;
 }
 
 .brand__marca,
 .brand__emblem {
   display: block;
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
   flex: 0 0 auto;
 }
 
@@ -149,9 +150,9 @@ body.is-modal-open { overflow: hidden; }
 .brand__name {
   color: var(--color-text);
   font-family: var(--font-display);
-  font-size: 1.125rem;
-  font-weight: var(--weight-bold);
-  letter-spacing: -0.02em;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
   line-height: 1.15;
 }
 
@@ -161,11 +162,13 @@ body.is-modal-open { overflow: hidden; }
 }
 
 .brand__subtitulo {
-  color: var(--color-text-muted);
+  color: var(--color-secondary);
   font-family: var(--font-data);
-  font-size: 0.75rem;
-  font-weight: var(--weight-medium);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
   line-height: 1.2;
+  text-transform: uppercase;
 }
 
 .app-nav ul {
