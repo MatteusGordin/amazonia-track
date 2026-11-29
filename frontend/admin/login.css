@@ -1,23 +1,6 @@
 @import url('../assets/css/tokens.css');
 @import url('../assets/css/components.css');
 
-.brand__bloco {
-  display: grid;
-  gap: 1px;
-}
-
-.brand__name {
-  font-size: var(--text-lg);
-  line-height: 1.15;
-}
-
-.brand__subtitulo {
-  color: var(--color-text-muted);
-  font-family: var(--font-data);
-  font-size: 0.6875rem;
-  font-weight: var(--weight-medium);
-}
-
 .link-discreto {
   color: var(--color-text-muted);
   font-size: var(--text-sm);

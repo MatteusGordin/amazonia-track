@@ -283,7 +283,7 @@ function gerarRomaneio(pedido, comprador) {
     doc.text('AMAZONIA TRACK', margem, 12);
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(9);
-    doc.text('Rastreabilidade de Lotes & Distribuicao B2B', margem, 18);
+    doc.text('Rastreabilidade & Distribuicao B2B', margem, 18);
     doc.text(`Romaneio Oficial e Certificado de Rastreabilidade - ${pedido.codigoPedido}`, margem, 24);
 
     doc.setTextColor(15, 23, 42);

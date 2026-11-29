@@ -26,32 +26,12 @@
   border-bottom: 1px solid rgba(255, 255, 255, 0.18);
 }
 
-.sidebar__selo {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border: 1px solid rgba(255, 255, 255, 0.55);
-  border-radius: var(--radius-sm);
-  font-family: var(--font-display);
-  font-size: var(--text-sm);
-  font-weight: var(--weight-bold);
+.sidebar__marca .brand__name {
+  color: var(--color-surface);
 }
 
-.sidebar__marca strong {
-  display: block;
-  font-family: var(--font-display);
-  font-size: var(--text-base);
-  line-height: 1.2;
-}
-
-.sidebar__marca small {
-  display: block;
-  margin-top: 2px;
-  color: rgba(255, 255, 255, 0.68);
-  font-size: var(--text-xs);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+.sidebar__marca .brand__subtitulo {
+  color: #CBD5E1;
 }
 
 .sidebar__perfil {
