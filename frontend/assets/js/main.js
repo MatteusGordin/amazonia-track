@@ -1,7 +1,3 @@
-/**
- * Ligação da vitrine da base visual.
- * Nenhuma regra de negócio: apenas demonstra os componentes base.
- */
 import { bindModal, closeModal, openModal, showToast } from './ui.js';
 
 const modal = document.getElementById('modal-exemplo');

@@ -8,6 +8,5 @@ class AmazoniaTrackApplicationTests {
 
     @Test
     void contextLoads() {
-        // Verifica apenas se o contexto da aplicação sobe com a base configurada.
     }
 }

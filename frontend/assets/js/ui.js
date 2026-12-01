@@ -1,8 +1,3 @@
-/**
- * Utilitários de interface — JavaScript ES6+ puro, sem frameworks.
- * Responsabilidade: abrir/fechar modais e emitir toasts não-bloqueantes.
- */
-
 const ESCAPE_KEY = 'Escape';
 
 export function openModal(modal, { initialFocus } = {}) {
