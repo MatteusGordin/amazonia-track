@@ -47,6 +47,15 @@ application-*.local.properties
 *.swo
 *~
 
+# ===== Capturas de tela e artefatos locais de teste =====
+screenshots/
+capturas/
+Captura de tela*.png
+Screenshot*.png
+screenshot*.png
+*_audit_boot.html
+*.tmp
+
 # ===== Sistema operacional =====
 .DS_Store
 Thumbs.db
